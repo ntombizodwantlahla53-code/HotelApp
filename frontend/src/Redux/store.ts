@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import registerReducer from '../components/features/regslice'
+import registerReducer from '../components/features/registerslice'
 import loginReducer from '../components/features/loginslice'
 import addhotelsReducer from "../components/features/hotelslice"
 import roomReducer from "../components/features/roomslice";
