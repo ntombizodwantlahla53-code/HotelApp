@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState, AppDispatch } from "../../Redux/store";
 import { fetchHotel,deleteHotel } from "../../components/features/hotelslice";
-import { fetchUsers, deleteUsers } from "../../components/features/userslice";
+import { fetchUsers} from "../../components/features/userslice";
 import { HiEye } from "react-icons/hi";
 import {payments as Payments} from '../payments/payments'
 import {reservations as Reservations} from '../reservation/reservation'
@@ -26,11 +26,6 @@ useEffect(() => {
   dispatch(fetchUsers());
 }, [dispatch]);
 
-const handleDelete = (id: number, name: string) => {
-  if (window.confirm(`Delete user ${name}?`)) {
-    dispatch(deleteUsers(id));
-  }
-};
 const handleDeleteHotel = (id: number | undefined, name: string) => {
   if (id === undefined) return;
   if (window.confirm(`Delete hotel "${name}" and all its rooms and bookings?`)) {
@@ -56,9 +51,6 @@ const handleDeleteHotel = (id: number | undefined, name: string) => {
               <p className={styles.role}>Role: {user.role}</p>
               {user.role === "Customer" && (
                 <div>
-                  <button type="button" className={styles.danger} onClick={() => handleDelete(user.id, user.name)}>
-                    Delete
-                  </button>
                 </div>
               )}
             </div>

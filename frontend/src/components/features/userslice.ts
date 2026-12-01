@@ -53,29 +53,6 @@ export const fetchUsers = createAsyncThunk(
   }
 );
 
-export const deleteUsers = createAsyncThunk(
-  "users/deleteUsers",
-  async (id: number, thunkAPI) => {
-    try {
-      const token = localStorage.getItem("token");
-      const response = await fetch(`/api/auth/users/${id}`, {
-        method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to delete user");
-      }
-
-      return id;
-    } catch (error) {
-      return thunkAPI.rejectWithValue(
-        error instanceof Error ? error.message : "Something went wrong"
-      );
-    }
-  }
-);
 
 export const addAdmin = createAsyncThunk(
   "users/addAdmin",
@@ -130,12 +107,6 @@ export const userSlice = createSlice({
       })
       .addCase(fetchUsers.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload as string;
-      })
-      .addCase(deleteUsers.fulfilled, (state, action) => {
-        state.users = state.users.filter((u) => u.id !== action.payload);
-      })
-      .addCase(deleteUsers.rejected, (state, action) => {
         state.error = action.payload as string;
       })
       .addCase(addAdmin.pending, (state) => {
