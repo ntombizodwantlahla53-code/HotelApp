@@ -3,7 +3,7 @@ import { IoIosAddCircle } from "react-icons/io";
 import {useSelector,useDispatch,} from "react-redux";
 import type {RootState,AppDispatch,} from "../../Redux/store";
 import {Link, useNavigate} from "react-router-dom";
-import {fetchLogs,updateLogin,clearLogin,googleLogin} from "../../components/features/loginslice"
+import {loginUser,updateLogin,clearLogin,googleLogin} from "../../components/features/loginslice"
 import { MdArrowBackIos } from "react-icons/md";
 import { GoogleLogin } from "@react-oauth/google";
 
@@ -26,7 +26,7 @@ export const log = () => {
       return;
     }
     dispatch(
-      fetchLogs({
+      loginUser({
         email: info.email,
         password: info.password,
       }))
