@@ -22,8 +22,8 @@ const initialState: LoginState = {
   error: null,
 };
 
-export const fetchLogs = createAsyncThunk(
-  "logs/fetchLogs",
+export const loginUser = createAsyncThunk(
+  "logs/loginUser",
   async (login:log,thunkAPI) => {
     try {
       const response = await fetch('/api/auth/login', {
@@ -97,16 +97,16 @@ export const loginSlice = createSlice({
 
   extraReducers: (builder) => {
     builder
-      .addCase(fetchLogs.pending, (state) => {
+      .addCase(loginUser.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
 
-      .addCase(fetchLogs.fulfilled, (state) => {
+      .addCase(loginUser.fulfilled, (state) => {
         state.loading = false;
       })
 
-      .addCase(fetchLogs.rejected, (state, action) => {
+      .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload as string;
       })
